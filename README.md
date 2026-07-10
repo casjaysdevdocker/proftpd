@@ -19,8 +19,8 @@ dockermgr update proftpd
 ## Install and run container
   
 ```shell
-dockerHome="/var/lib/srv/$USER/docker/casjaysdevdocker/proftpd/proftpd/latest/rootfs"
-mkdir -p "/var/lib/srv/$USER/docker/proftpd/rootfs"
+dockerHome="/srv/$USER/docker/casjaysdevdocker/proftpd/proftpd/latest/rootfs"
+mkdir -p "/srv/$USER/docker/proftpd/rootfs"
 git clone "https://github.com/dockermgr/proftpd" "$HOME/.local/share/CasjaysDev/dockermgr/proftpd"
 cp -Rfva "$HOME/.local/share/CasjaysDev/dockermgr/proftpd/rootfs/." "$dockerHome/"
 docker run -d \
@@ -47,8 +47,8 @@ services:
       - TZ=America/New_York
       - HOSTNAME=proftpd
     volumes:
-      - "/var/lib/srv/$USER/docker/casjaysdevdocker/proftpd/proftpd/latest/rootfs/data:/data:z"
-      - "/var/lib/srv/$USER/docker/casjaysdevdocker/proftpd/proftpd/latest/rootfs/config:/config:z"
+      - "/srv/$USER/docker/casjaysdevdocker/proftpd/proftpd/latest/rootfs/data:/data:z"
+      - "/srv/$USER/docker/casjaysdevdocker/proftpd/proftpd/latest/rootfs/config:/config:z"
     ports:
       - 80:80
     restart: always
