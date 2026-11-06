@@ -1,9 +1,9 @@
-name: proftp
+name: proftpd
 
 on: push
 
 jobs:
-  release-proftp:
+  release-proftpd:
     runs-on: act_runner
     container:
       image: catthehacker/ubuntu:act-latest

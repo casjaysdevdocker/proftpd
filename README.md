@@ -31,7 +31,10 @@ docker run -d \
 -e TZ=${TIMEZONE:-America/New_York} \
 -v "$dockerHome/data:/data:z" \
 -v "$dockerHome/config:/config:z" \
--p 80:80 \
+-v "/srv/ftp:/var/ftp:z" \
+-v "/etc/letsencrypt:/etc/letsencrypt:ro" \
+-p 21:21 \
+-p 49152-65534:49152-65534 \
 casjaysdevdocker/proftpd:latest
 ```
   
@@ -49,8 +52,11 @@ services:
     volumes:
       - "/srv/$USER/docker/casjaysdevdocker/proftpd/proftpd/latest/rootfs/data:/data:z"
       - "/srv/$USER/docker/casjaysdevdocker/proftpd/proftpd/latest/rootfs/config:/config:z"
+      - "/srv/ftp:/var/ftp:z"
+      - "/etc/letsencrypt:/etc/letsencrypt:ro"
     ports:
-      - 80:80
+      - 21:21
+      - 49152-65534:49152-65534
     restart: always
 ```
   
